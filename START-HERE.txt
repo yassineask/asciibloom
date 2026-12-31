@@ -1,0 +1,55 @@
+ASCII BLOOM    /    v1.0
+=========================
+
+Open How-to-Run.pdf for the illustrated setup guide.
+The updated render is a 40-second, silent animation. The old Demo.mp4 is not the updated render.
+
+Extract the whole folder. In a terminal, enter the folder containing render.sh.
+Use Ubuntu or Debian, Windows with Ubuntu in WSL, or macOS with Bash.
+You need a C++17 compiler and FFmpeg with libx264 support.
+
+bash render.sh check      Check tools and compile
+bash render.sh preview    Save a still at 14.2 seconds
+bash render.sh render     Export both 40-second MP4s (silent)
+bash render.sh silent     Same silent 40-second export
+
+The script creates build/ for the executable and output/ for the results.
+Edit src/settings.h to adjust color, light and the number of drifting petals.
+Re-run the preview after each change. Keep the original ZIP as a backup.
+
+Project map
+-----------
+src/garden.cpp      ASCII characters, roses, greenery and ribbon
+src/wings.h         Butterfly flight, petals and the glowing heart
+src/finish.h        Camera, glow, gold glitter greeting, timing and frame output
+src/settings.h      Color, petal count and brightness
+assets/atlas.raw    Rasterized ASCII character shapes
+assets/code.raw     Scroll image made from an excerpt of garden.cpp
+assets/waltz.wav    Instrumental generated with OpenAI Sound for this project
+extras/rebuild.py   Optional tool to regenerate both .raw files
+extras/fonts/       DejaVu Sans Mono fonts with their license
+render.sh           Compile the program and encode the results with FFmpeg
+
+The normal render uses the prebuilt assets. No Python packages are needed
+unless you want to refresh the on-screen code or change the font.
+
+Optional rebuild (Bash, Python 3.10+)
+------------------------------------
+On Ubuntu, install python3-venv first. On macOS, install Python 3 if needed.
+Run these commands from the folder containing render.sh.
+
+python3 -m venv .venv
+.venv/bin/python -m pip install "Pillow>=10" "Pygments>=2.15"
+.venv/bin/python extras/rebuild.py
+bash render.sh preview
+
+The scroll uses the lines between // Rosa and // End garden in src/garden.cpp.
+Keep both markers. At least 23 lines are needed to fill the code area.
+If you change settings.h only, skip the rebuild.
+
+Credits
+-------
+The bundled fonts are DejaVu Sans Mono regular and bold. Retain the font
+license in extras/fonts/LICENSE.txt. The current render is silent so browsers can autoplay it when muted. The included
+WAV is retained as an optional original project asset. FFmpeg and the compiler
+are installed separately.
